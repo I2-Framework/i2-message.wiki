@@ -12,9 +12,10 @@ The key encapsulates all the attributes of a key which are defined as follows
 |S|*srcIsOptional*|`boolean`|Selects subscribers for source injection either as optional or required|
 > **Note:** where *P* is for posting a message and *S* is for subscriber
 
-## Subscriber to Message Matching Statemachine
+## Subscriber to Message Matching State Machine
 So the `MessageKey` keys are used to match zero or more *subscribers* with a *message*. Both the *subscriber* and the *message* have keys which simply use `MessageKey.equals(MessageKey key)` to see if they match.
 
-|Usecase|Sender Key|Receiver Key|Subscriber Signature|
-|-------|----------|------------|--------------------|
-||srcType|srcType|` void onMessage(Src message)`|
+**Table describing all possible states for a subscriber, when they receive a message:**
+|msgType|srcType|srcInst|srcQ|srcQType|srcOptional|MessageRecord|Match?|
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+|:heavy_check_mark:|
