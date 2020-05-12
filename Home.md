@@ -1,6 +1,6 @@
-Welcome to **messaging** module designed as a replacement of legacy *event buses* of other frameworks. Messaging is a lot more flexible with same and better capabilities of traditional event based implementations. With *messaging* you can send legacy events (including all their implemented interfaces and implementations) using *I2 Messages* module.
+Welcome to secure **messaging** module designed as a replacement of legacy *event buses* of other frameworks. Messaging is a lot more flexible with same and better capabilities of traditional event based implementations. With *messaging* you can send legacy events (including all their implemented interfaces and implementations) using *I2 Messages* module.
 
-**Messaging** is standalone module with no other prerequisites. 
+**Messaging** is standalone module with no other prerequisites. However, module extensions are available. The most interesting couple extensions are **i2-messaging-inject**, **i2-messaging-guice** and **i2-messaging-remote**. The **inject** and **guice** extensions allow injection of any type of reference by binding into subscriber methods along the builtin injections of the *message* and other builtin variables. The *remote* extensions and implementation of a `RemoteDomain` to allow local to remote domain communication. By default, all communication is done within the `LocalDomain`.
 
 Declaring **subscribers** or message receivers (i.e. event handlers) is a breeze. Any class can subscribe to messages.
 
