@@ -29,7 +29,26 @@ which will send the message, envelope and all, to subscribers.
 There are several ways to receive the **envelope** encapsulated messages. In the first case, we receive the closed messages, which do not allow us to read the message until we reopen it.
 ```java
 public void messageHandler(ClosedEnvelope<String> envelope) {
-  String message = evenlope.open();
+  String message = evenlope.open()
+                  .readMessage();
   System.out.println(message);
 }
 ```
+#### Sending a password protected message
+To use a simple text password to lightly protect our message, we can use the provided **envelope** implementation `PasswordEnvelope`. Unlike `PlainEnvelope`, this type requires a *password* to be set when we close the envelope and we will need to provide the same password when we try to re-open the envelope. 
+
+Here is an example that creates an envelope, sets a password and closes it for transmission
+```java
+ClosedEnvelope<String> envelope = PasswordEnvelope.create("Hello World")
+                                  .close(new Password("abc"));
+bus.postType(new TypeLiteral<>(){}, envelope);
+```
+Our receiver looks very similar to our previous example, with the exception this time, that we have to provide a password to open the envelope:
+```java
+public void messageHandler(ClosedEnvelope<String> envelope) {
+  String message = evenlope.open(new Password("abc")
+                   .readMessage();
+  System.out.println(message);
+}
+```
+If the password is not provided or invalid, an exception of type `MessageEnvelopeException` will be thrown with an appropriate error message.
