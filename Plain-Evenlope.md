@@ -1,0 +1,1 @@
+The `PlainEvenlope` provides simple, non password protected encapsulation of a message
