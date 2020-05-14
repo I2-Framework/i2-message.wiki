@@ -14,3 +14,13 @@ The `ThreadPolicyManager` manages thread related policies on a per domain basis.
 By default all policies are usable, even when not *enabled*, as all policies default to `ThreadPolicy.CURRENT`, including the *custom* policy. Once a policy is enabled, its behavior changes according to the general contract for that policy type. When a policy is disabled, it reverts back to the default `ThreadPolicy.CURRENT`. 
 
 **Note:** the builtin policy `CURRENT` can not be disabled, also it is guaranteed that all other policies will also default to `CURRENT` if a particular policy is unavailable or disabled.
+## How It Works!
+In a typical application, all messages are simply sent from the current thread or the thread that the `MessageBus.post*()` call is made. By design, all messages are delivered to each subscriber using the *current* thread. This is because by default, all policies are disabled and everything defaults to `CURRENT` thread policy. 
+
+This however can easily be altered.
+
+As each message is prepared to be sent by the dispatcher, each `Subscriber` provides a `ThreadPolicy` to tell the dispatcher how it would like to receive messages. This by default is the `DISPATCH` policy which unless enabled, defaults to `CURRENT` thread.
+
+However, simply enabling the `DISPATCH` policy which will reserve a single, dedicated dispatch thread, will ensure that all messages will be delivered using this thread.
+
+Most messages can be handled on the currently executing thread that the message was posted on, however there are many circumstances where that is the best option. For example most *user interface* threads are single threaded. Meaning that all events, action and drawing of the UI, happen within a single thread. A `Subscriber` which might take a long time to finish or produce some kind of result, should not execute on these *sensitive* UI threads or other threads of similar sensibilities. Therefore a *subscriber* can easily select a more sensible dispatch policy.
