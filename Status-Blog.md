@@ -40,3 +40,19 @@ public class Example1 {
 message=Hello World
 Hello World
 ```
+### May 14, 2020 - Finished `ThreadPolicyManager` 
+All of the policies for the `ThreadPolicyManager` are now working. Any subscriber can set its own thread policy and messages will dispatched to it, using that policy. All policies exception `ThreadPolicy.CURRENT` are disabled by default and they all default to the said `CURRENT` policy, but its pretty easy to these policies and get full multi-threading going:
+```java
+ThreadPolicyManager threadManager = MessageDomain.getLocal().getThreadPolicyManager();
+
+threadManager.enablePoolThreadPolicy();
+threadManager.enableDispatchThreadPolicy();
+		
+System.out.println(threadManager.getEnabledThreadPolicies());
+```
+which will print out:
+```
+[CURRENT, DISPATCH, POOL]
+```
+I'm happy with the way this works. Also extremely flexible implementation and extension points.
+**BTW:** `CURRENT` policy is always enabled, can not be turned off. I couldn't think of too many use cases for allowing users to disable it, so it stays on.
