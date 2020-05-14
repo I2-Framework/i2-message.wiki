@@ -2,9 +2,9 @@
 
 #### Update 2
 
-More on editors. Editors allow full configuration of a subscriber before it is registered with the bus's registry. The API calls them editors because they are more editors than builders. The subscribers are built right away and the editor allows configuration of the subscriber for it is ready for use.
+More on editors. Editors allow full configuration of a subscriber before it is registered with the bus's registry. The API calls them editors because they are more editors than builders. The subscribers are built right away and the editor is very lightweight and allows for configuration of the subscriber before it is ready to receive messages.
 
-Editors apply to both a single subscriber (i.e. interface based subscriber) or man subscribers found in a container such as `Example2` object.
+Editors apply to both a single subscriber (i.e. interface based subscriber) or mass/many subscribers found in a container such as `Example2` object which may contain 1 or more subscriber methods.
 
 Here is a significantly more complex example:
 ```java
