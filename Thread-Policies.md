@@ -34,9 +34,9 @@ System.out.println("Enabled policies " + enabled);
 ```
 might display something like this:
 ```
-[DISPATCH, CURRENT, POOL]
+Enabled policies [DISPATCH, CURRENT, POOL]
 ```
-Here is some more output from one of the examples that enables the above policies and sends a few messages to two different subscribers which utilize all 3 policies:
+Here is some more output from one of the examples that enables the above policies and sends a few messages to three (3) different subscribers which utilize all 3 policies:
 ```
 1:local-1-pool-1: Hello World
 1:local-1-pool-2: Hello World
@@ -45,6 +45,10 @@ Here is some more output from one of the examples that enables the above policie
 2:main: On The Moon
 3:local-3-dispatch-1: On The Moon
 ```
-where '*local-1`' indicates the `MessageDomain` name, and '-1' indicates the first thread pool allocated. The *pool-* 1, 2, 3 indicates 3 different threads in a thread pool and a "Hello World" message that was sent and received.
-The line 'main:` is a different subscriber which received a message "On The Moon" but this time on the 'main' thread
-Lastly, the last line 'local-3' indicates again local message domain but this time its the 3rd pool allocation. The 'dispatch-1' breaks down this is a dispatch thread from the `ThreadPolicy.DISPATCH` and its the first 1st thread allocated. It should also be the only one allocated unless we disabled and re-enabled it.
+Where the thread name is in the following format:  **\<domain\>-#-\<policy name\>-#**
+
+The first 4 lines, indicate domain 'local', its the 1st pool and the thread policy is 'pool' with 1,2,3,3 threads in the pool.
+
+The line *main:* is a different subscriber which received a message "On The Moon" but this time on the 'main' thread. We didn't assign the name to the 'main' thread that why it looks different.
+
+Lastly, the last line *local-3* indicates again local message domain but this time its the 3rd pool allocation. The 'dispatch-1' breaks down this is a dispatch thread from the `ThreadPolicy.DISPATCH` and its the first 1st thread allocated. It should also be the only one allocated unless we disabled and re-enabled it.
