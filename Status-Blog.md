@@ -55,4 +55,20 @@ which will print out:
 [CURRENT, DISPATCH, POOL]
 ```
 I'm happy with the way this works. Also extremely flexible implementation and extension points.
-**BTW:** `CURRENT` policy is always enabled, can not be turned off. I couldn't think of too many use cases for allowing users to disable it, so it stays on.
+
+> **BTW:** `CURRENT` policy is always enabled and can not be turned off. I couldn't think of too many use cases for allowing users to disable it, so it stays on.
+
+To change subscriber policy there a several different ways of doing it such as:
+
+for interface based subscribers (or lambda method reference in this case)
+```java
+messageBus.subscribeEditor(CustomMessage.class, Example2::printMessage)
+		.usingPolicy(ThreadPolicy.POOL)
+		.subscribe();
+```
+or for annotated subscriber methods
+```java
+@Subscribe(ThreadPolicy.POOL)
+public void myMessageHandler2(MessageInfo info, @Message CustomMessage message)  {
+```
+Its very easy to apply thread policies to any subscriber.
