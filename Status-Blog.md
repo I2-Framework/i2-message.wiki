@@ -71,4 +71,7 @@ or for annotated subscriber methods
 @Subscribe(ThreadPolicy.POOL)
 public void myMessageHandler2(MessageInfo info, @Message CustomMessage message)  {
 ```
+
+> **Note:** I know I've shown the message comes as first argument to an `@Subscribe` annotated method, but just to throw everyone off, that is only the case when the message parameter is not explicitly annotated with `@Message` annotation, then it can be anywhere within the signature/parameters.
+
 Its very easy to apply thread policies to any subscriber.
