@@ -1,4 +1,4 @@
-A very powerful feature of **I2 Messaging**, is how messages are dispatched to their subscribers. 
+A very powerful feature of **i2-message**, is how messages are dispatched to their subscribers. 
 
 The `ThreadPolicyManager` manages thread related policies on a per domain basis. Another words, every domain has its own `ThreadPolicyManager` which works independently of any other domain's thread policies.
 
