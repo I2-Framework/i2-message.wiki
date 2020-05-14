@@ -17,10 +17,34 @@ By default all policies are usable, even when not *enabled*, as all policies def
 ## How It Works!
 In a typical application, all messages are simply sent from the current thread or the thread that the `MessageBus.post*()` call is made. By design, all messages are delivered to each subscriber using the *current* thread. This is because by default, all policies are disabled and everything defaults to `CURRENT` thread policy. 
 
-This however can easily be altered.
+This however can easily be altered. You can enable certain policies, see table above, and then have each *subscriber* select a policy that fits best for its needs.
 
-As each message is prepared to be sent by the dispatcher, each `Subscriber` provides a `ThreadPolicy` to tell the dispatcher how it would like to receive messages. This by default is the `DISPATCH` policy which unless enabled, defaults to `CURRENT` thread.
+As each message is prepared to be sent by the dispatcher, each `Subscriber` provides a `ThreadPolicy` to tell the dispatcher how it would like to receive messages. This by default is the `DISPATCH` policy which, just like everything else, unless enabled, defaults to `CURRENT` thread.
 
-However, simply enabling the `DISPATCH` policy which will reserve a single, dedicated dispatch thread, will ensure that all messages will be delivered using this thread.
+Simply enabling the `DISPATCH` policy will change the default dispatcher behavior, to dispatch all messages using the *dispatch* thread instead of the *current* thread. Subscribers wishing to continue to receive messages on the *current* thread, will need to explicitly declare the `ThreadPolicy.CURRENT` to use that policy.
 
-Most messages can be handled on the currently executing thread that the message was posted on, however there are many circumstances where that is the best option. For example most *user interface* threads are single threaded. Meaning that all events, action and drawing of the UI, happen within a single thread. A `Subscriber` which might take a long time to finish or produce some kind of result, should not execute on these *sensitive* UI threads or other threads of similar sensibilities. Therefore a *subscriber* can easily select a more sensible dispatch policy.
+Most messages can be handled on the currently executing thread that the message was posted on, however there are many circumstances where that is the best option. For example most *user interface* threads are single threaded. Meaning that all events, action and drawing of the UI, happen on that single thread. A `Subscriber` which might take a long time to finish or produce some kind of result, should not execute on these *sensitive* UI threads or other threads of similar sensibilities. Therefore a *subscriber* should select a more sensible dispatch policy.
+
+## Display Current Thread Policies
+Sometimes it is helpful to see or query the `ThreadPolicyManager` for a set of currently enabled policies. As stated above, we should expect that the `CURRENT` policy is enabled, as it can not be disabled, but also see which other policies are enabled.
+```java
+ThreadPolicyManager manager = MessageDomain.local().getThreadpolicyManager();
+Set<ThreadPolicy> enabled = manager.getEnabledThreadPolicies();
+System.out.println("Enabled policies " + enabled);
+```
+might display something like this:
+```
+[DISPATCH, CURRENT, POOL]
+```
+Here is some more output from one of the examples that enables the above policies and sends a few messages to two different subscribers which utilize all 3 policies:
+```
+1:local-1-pool-1: Hello World
+1:local-1-pool-2: Hello World
+1:local-1-pool-3: Hello World
+1:local-1-pool-3: Hello World
+2:main: On The Moon
+3:local-3-dispatch-1: On The Moon
+```
+where '*local-1`' indicates the `MessageDomain` name, and '-1' indicates the first thread pool allocated. The *pool-* 1, 2, 3 indicates 3 different threads in a thread pool and a "Hello World" message that was sent and received.
+The line 'main:` is a different subscriber which received a message "On The Moon" but this time on the 'main' thread
+Lastly, the last line 'local-3' indicates again local message domain but this time its the 3rd pool allocation. The 'dispatch-1' breaks down this is a dispatch thread from the `ThreadPolicy.DISPATCH` and its the first 1st thread allocated. It should also be the only one allocated unless we disabled and re-enabled it.
