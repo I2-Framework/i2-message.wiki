@@ -1,5 +1,72 @@
 ### May 15, 2020 - API Stabilizing
 
+#### Update 2
+
+More on editors. Editors allow full configuration of a subscriber before it is registered with the bus's registry. The API calls them editors because they are more editors than builders. The subscribers are built right away and the editor allows configuration of the subscriber for it is ready for use.
+
+Editors apply to both a single subscriber (i.e. interface based subscriber) or man subscribers found in a container such as `Example2` object.
+
+Here is a significantly more complex example:
+```java
+public class Example2 extends AbstractExample {
+
+	static MessageBus messageBus = MessageBus.getMessageBus("org.i2.messagebus.tutorials.tutorial1");
+
+	static String threadName() {
+		return Thread.currentThread().getName();
+	}
+
+	static void printMessage(CustomMessage msg) {
+		System.out.println(threadName() + ": " + msg.message);
+	}
+
+	public static void main(String[] args) throws MessageEnvelopeException, InterruptedException {
+
+		ThreadPolicyManager threadManager = MessageDomain.getLocal().getThreadPolicyManager();
+
+		threadManager.enablePoolThreadPolicy();
+		threadManager.enableDispatchThreadPolicy();
+
+		System.out.println(threadManager.getEnabledThreadPolicies());
+
+		Example2 example2 = new Example2();
+
+		messageBus.subscribeAll(example2);
+
+		messageBus.subscribe(CustomMessage.class, Example2::printMessage);
+
+		messageBus.subscribeEditor(CustomMessage.class, Example2::printMessage)
+				.usingPolicy(ThreadPolicy.POOL)
+				.subscribe();
+
+		ClosedEnvelope<CustomMessage> closed = PasswordEnvelope
+				.createEnvelope(new CustomMessage("Hello World"))
+				.closeEnvelope(new Password("abc"));
+
+		messageBus.postAsType(new TypeLiteral<>() {}, closed);
+		messageBus.post(new CustomMessage("On The Moon"));
+
+	}
+
+	@Subscribe(ThreadPolicy.POOL)
+	public void myMessageHandler1(ClosedEnvelope<CustomMessage> envelope) throws MessageEnvelopeException {
+		CustomMessage message = envelope
+				.openEnvelope(new Password("abc"))
+				.readMessage();
+
+		Example2.printMessage(message);
+	}
+
+	@Subscribe(ThreadPolicy.POOL)
+	public void myMessageHandler2(MessageInfo info, @Message CustomMessage message) throws MessageEnvelopeException {
+		Example2.printMessage(message);
+	}
+
+}
+```
+This of course works as well and shows the various thread-policies and as well as `MessageEnvelope` API which is used to encapsulate messages. The envelops allow data to be protected and as well address to specific receivers. This of course is mainly useful between domains, normally envelopes will not be needed for local domains.
+
+#### Update 1 - Finished work on subscription editors
 All of the API is complete, except a few last minor bugs I have to track down. The main API which the `MessageBus` is a major part of is complete.
 
 `MessageBus` API outline:
