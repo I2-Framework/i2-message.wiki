@@ -27,7 +27,7 @@ public class Example2 extends AbstractExample {
 		threadManager.enablePoolThreadPolicy();
 		threadManager.enableDispatchThreadPolicy();
 
-		System.out.println(threadManager.getEnabledThreadPolicies());
+		System.out.println("EnabledThreadPolicies: " + threadManager.getEnabledThreadPolicies());
 
 		Example2 example2 = new Example2();
 
@@ -64,6 +64,16 @@ public class Example2 extends AbstractExample {
 
 }
 ```
+Produces the following output:
+```
+EnabledThreadPolicies: [CURRENT, DISPATCH, POOL]
+Dispatch-to[Example2::myMessageHandler1(<?>)]: Hello World
+Dispatch-to[Example2::myMessageHandler2(CustomMessage)]: On The Moon
+Dispatch-to[lambda/interface]: On The Moon
+Dispatch-to[lambda/interface]: On The Moon
+```
+> **Note:** The dispatcher changes the names of each thread during dispatching of messages. Thread names are descriptive and useful. 
+
 This of course works as well and shows the various thread-policies and as well as `MessageEnvelope` API which is used to encapsulate messages. The envelops allow data to be protected and as well address to specific receivers. This of course is mainly useful between domains, normally envelopes will not be needed for local domains.
 
 #### Update 1 - Finished work on subscription editors
