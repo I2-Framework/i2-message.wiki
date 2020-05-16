@@ -1,4 +1,10 @@
-### May 15, 2020 - API Stabilizing
+## May 16, 2020 - Fixed `ThreadPolicy.MAIN`
+
+Found that `MAIN` policy had a problem. After looking at the attach algorithm and dispatch data exchange between dispatch and user attached so call 'main' thread, found several weak areas. So fixed it.
+
+Also updated the `TypeUtils` utilities for parsing generic argument types. This is only really needed with policies which appropriately change the name of their dispatch threads to for easy identification. When you look under a debugger or monitor you should be able to tell quiet easily what the purpose of each thread is and what its doing at any given moment. 
+
+## May 15, 2020 - API Stabilizing
 
 #### Update 2
 
